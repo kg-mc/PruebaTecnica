@@ -1,0 +1,20 @@
+﻿@model PruebaTecnica.web.ViewModels.LoginViewModel
+@{
+    
+    ViewData["Title"] = "Cuenta activada";
+}
+<section class="d-flex justify-content-center align-items-center w-100" style="min-height: calc(100vh - 180px);">
+    <div class="default-width container">
+        <div class="row justify-content-center bg-white default-box rounded-3">
+            <img src="~/images/ceplan-illustration-suport.png" alt="support ceplan" class="img-fluid" style="height:100px; width: auto;" />
+            <h1 class="fs-4 text-center" style="margin-bottom:18px; margin-top:18px">Cuenta bloqueada temporalmente</h1>
+            <p class="py-4 text-center " style="font-size:14px;">
+
+                Has extendido el número máximo de intentos fallidos (<strong>@ViewBag.MaxIntentos intentos</strong>). Por seguridad, tu cuenta ha sido bloqueda durante @ViewBag.minutosBloqueo minutos. Intenta nuevamente más tarde.
+
+            </p>
+        </div>
+                
+    </div>
+    
+</section>

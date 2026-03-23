@@ -1,0 +1,77 @@
+﻿@model PruebaTecnica.web.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Registrarse";
+}
+
+<main class="container d-flex align-items-center justify-content-center pt-5">
+
+    <section class="col-12 col-md-6 col-lg-5">
+
+        <header class="text-center mb-1">
+            <h1 class="h3">Crear cuenta</h1>
+            <p class="text-muted">Complete sus datos</p>
+        </header>
+
+        <form asp-controller="Auth" asp-action="Register" method="post" novalidate>
+            <div class="mb-3">
+                <label asp-for="TipoDocumento" class="form-label"></label>
+                <select class="form-select" asp-for="TipoDocumento">
+                    <option value="">Seleccione</option>
+                    <option value="DNI">DNI</option>
+                    <option value="CE">Carné de Extranjería</option>
+                </select>
+                <span asp-validation-for="TipoDocumento" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NumeroDocumento" class="form-label"></label>
+                <input type="number" class="form-control" asp-for="NumeroDocumento"/>
+                <span asp-validation-for="NumeroDocumento" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NombreCompleto" class="form-label"></label>
+                <input type="text" class="form-control" asp-for="NombreCompleto"/>
+                <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input type="email" class="form-control" asp-for="Email"/>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input type="password" class="form-control" asp-for="Password"/>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input type="password"class="form-control" asp-for="ConfirmPassword"/>
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">
+                    Registrarse
+                </button>
+            </div>
+
+        </form>
+
+        <footer class="text-center mt-3">
+            <small>
+                ¿Ya tienes cuenta?
+                <a asp-controller="Auth" asp-action="Login">Inicia sesión</a>
+            </small>
+        </footer>
+
+    </section>
+
+</main>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

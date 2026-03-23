@@ -1,0 +1,88 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    margin: 0;
+}
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+:root {
+    --color-principal-rojo: #9A1413;
+    --color-segundario-fondo: #f8f9fa;
+}
+
+.bg-red {
+    background-color: var(--color-principal-rojo) !important;
+}
+
+.text-red {
+    color: var(--color-principal-rojo) !important;
+}
+
+.border-red {
+    border-color: var(--color-principal-rojo) !important;
+}
+
+.bg-contenido-principal {
+    background-color: #f8f9fa;
+    background-image: url('../images/fondo.png');
+    background-size: 100% auto;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.default-width{
+    width:376px;
+}
+
+.login-card {
+    min-width: 376px;
+    width: 476px;
+    min-height: 476px;
+    padding: 0px
+}
+.default-box{
+    padding: 28px 40px;
+    margin-bottom: 20px
+}
+.login-footer{
+    background-color: white;
+    padding: 24px 40px;
+}
+
+.container-full {
+    min-height: 100vh;
+}
+
+.input-validation-error {
+    border: 1px solid #dc3545 !important;
+}
+.field-validation-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+}

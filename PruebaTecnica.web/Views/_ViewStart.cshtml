@@ -1,0 +1,11 @@
+﻿@{
+    if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        Layout = "_PrivateLayout";
+    }
+    else
+    {
+        // Si es un visitante anónimo
+        Layout = "_PublicLayout";
+    }
+}

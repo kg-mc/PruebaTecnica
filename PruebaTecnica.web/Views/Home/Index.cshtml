@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Pagina principal";
+}
+
+<div class="text-center">
+    <h3>Usuario conectado: @User.Identity!.Name</h3>
+
+    <ul class="navbar-nav ms-auto">
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <li class="nav-item">
+                <a asp-controller="Auth" asp-action="Logout" class="btn btn-outline-danger btn-sm">
+                    Cerrar Sesión
+                </a>
+            </li>
+        }
+    </ul>
+</div>

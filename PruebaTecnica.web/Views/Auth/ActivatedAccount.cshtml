@@ -1,0 +1,26 @@
+﻿@model PruebaTecnica.web.ViewModels.LoginViewModel
+@{
+    
+}
+<section class="d-flex justify-content-center align-items-center w-100" style="min-height: calc(100vh - 180px);">
+    <div class="default-width container">
+        <div class="row justify-content-center bg-white default-box rounded-3">
+            <img src="~/images/ceplan-illustration-success.png" alt="support ceplan" class="img-fluid" style="width: 100px; margin-right: 20px; margin-bottom:18px;" />
+            <h1 class="fs-4 text-center" style="margin-bottom:18px">Bienvenida Juli</h1>
+            <p class="py-4 text-center " style="font-size:14px;">
+
+                Su cuenta en el aplicativo X está activada.
+                <br /><br />
+                Ya puede iniciar sesión.
+
+            </p>
+            <div class="d-grid mb-2 mt-5">
+                <a asp-controller="Auth" asp-action="Login" class="btn text-white py-2" style="background-color: #0156AC; border-radius: 6px; font-size:16px">
+                    Iniciar sesión
+                </a>
+            </div>
+        </div>
+                
+    </div>
+    
+</section>

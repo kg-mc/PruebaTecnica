@@ -1,0 +1,87 @@
+﻿@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <div class="modal fade" id="modalSesion" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg" style="background-color: #e5e5e5; border-radius: 8px;">
+                <div class="modal-body p-4">
+                    
+                    <div class="d-flex align-items-start mb-2">
+                        <div class="me-3 mt-1">
+                            
+                            <img src="~/images/warning.png" alt="support ceplan" class="img-fluid" style="width: 35px;" />
+                        </div>
+                        
+                        <div>
+                            <h5 class="fw-bold mb-2" style="color: #2c2c2c;">Su sesión esta a punto de expirar</h5>
+                            <p class="mb-0" style="color: #4a4a4a; font-size: 0.95rem;">
+                                Por seguridad, su sesión expirará en <strong id="segundosRestantes">60</strong> segundos. Para continuar, seleccione "Extender sesión"
+                            </p>
+                        </div>
+                    </div>
+
+                    <footer class="d-flex justify-content-end mt-3">
+                        <button type="button" class="btn text-white px-4 fw-semibold" style="background-color: #d69000; border-radius: 4px; border: none;" onclick="extenderSesion()">
+                            Extender sesión
+                        </button>
+                    </footer>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let temporizadorAviso;
+        let intervaloCuentaRegresiva;
+        let modalInstancia;
+        const tiempoParaAvisar = 600 * 1000;
+        const segundosDeTolerancia = 60;
+        
+        function iniciarReloj() {
+            temporizadorAviso = setTimeout(mostrarModal, tiempoParaAvisar);
+        }
+
+        function mostrarModal() {
+            const modalElement = document.getElementById('modalSesion');
+            if (!modalInstancia) {
+                modalInstancia = new bootstrap.Modal(modalElement);
+            }
+            modalInstancia.show();
+
+            let segundos = segundosDeTolerancia;
+            document.getElementById('segundosRestantes').innerText = segundos;
+
+            intervaloCuentaRegresiva = setInterval(() => {
+                segundos--;
+                document.getElementById('segundosRestantes').innerText = segundos;
+
+                if (segundos <= 0) {
+                    clearInterval(intervaloCuentaRegresiva);
+                    window.location.href = '@Url.Action("Logout", "Auth")';
+                }
+            }, 1000);
+        }
+
+        function extenderSesion() {
+            fetch('@Url.Action("ExtendSession", "Auth")', { method: 'POST' })
+                .then(response => {
+                    if (response.ok) {
+                        clearInterval(intervaloCuentaRegresiva);
+
+                        modalInstancia.hide();
+
+                        iniciarReloj();
+                    } else {
+                        window.location.href = '@Url.Action("Logout", "Auth")';
+                    }
+                })
+                .catch(() => {
+                    window.location.href = '@Url.Action("Logout", "Auth")';
+                });
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            iniciarReloj();
+            //mostrarModal();
+        });
+    </script>
+}
